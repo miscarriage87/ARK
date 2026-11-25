@@ -6,6 +6,19 @@ Guidance for Codex and other coding agents working in this repository.
 data model, API routes, prompt system and deployment. This file only adds agent-specific notes
 so the two documents cannot drift apart.
 
+## Coding-Grundregeln
+
+1. **Keine Rückwärtskompatibilität.** Obsoleten Code löschen statt Migrationen, Shims oder Rollback-Pfade für alten Code zu schreiben.
+   - **Produktions-Ausnahme (hart):** In Produktivsystemen nie Produktivdaten oder Datenbanktabellen löschen, keine destruktiven Migrationen ohne Backup, und kein Deploy ohne Rückweg (vorherige Revision/Release muss wiederherstellbar sein).
+   - Bestehende Destructive-Guards (z. B. kein rsync/robocopy --delete oder /MIR gegen Systemwurzeln oder potenziell leere Ziele) bleiben unverändert in Kraft.
+2. **Minimalismus.** Die einfachste Lösung, die den aktuellen Bedarf erfüllt. Nichts Spekulatives für mögliche Zukunftsfälle.
+3. **Kleine Schritte.** Kleine, überprüfbare Änderungen; nach jedem Schritt testen/verifizieren.
+4. **Modularität.** Klare, kleine Module mit einer Verantwortung; keine Riesendateien.
+5. **Das Rad nicht neu erfinden.** Bewährte Libraries, Framework-Features und Plattform-Funktionen nutzen, bevor Eigenes gebaut wird.
+6. **Erst prüfen, dann schreiben.** Vor neuem Code im Repo suchen, ob es das schon gibt (Helper, Komponenten, Utilities), und vorhandene Konventionen übernehmen.
+7. **Weitsichtige Architektur.** Strukturentscheidungen so treffen, dass sie Wachstum tragen, ohne heute Überbau zu bauen (Regel 2 bleibt vorrangig).
+8. **Bewährte Muster kopieren.** Bei Unsicherheit Muster aus ausgereiften Produkten/Referenzprojekten übernehmen statt zu experimentieren.
+
 ## Working agreements
 
 - Code, comments, commits, tests and docs are written in English; product copy shown to users is German.
