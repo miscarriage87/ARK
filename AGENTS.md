@@ -8,7 +8,8 @@ so the two documents cannot drift apart.
 
 ## Coding-Grundregeln
 
-1. **Keine Rückwärtskompatibilität.** Obsoleten Code löschen statt Migrationen, Shims oder Rollback-Pfade für alten Code zu schreiben.
+1. **Keine Rückwärtskompatibilität im Code.** Obsoleten Code löschen statt Kompatibilitäts-Shims, Adapter, Feature-Flags oder Rollback-Pfade für alten Code zu schreiben.
+   - **Schema-Migrationen bleiben Pflicht:** Notwendige Datenbank-Schema-Migrationen (z. B. Alembic, Prisma, Liquibase) werden weiterhin geschrieben und mitcommittet. Regel 1 betrifft nur Code, nicht das Datenbankschema.
    - **Produktions-Ausnahme (hart):** In Produktivsystemen nie Produktivdaten oder Datenbanktabellen löschen, keine destruktiven Migrationen ohne Backup, und kein Deploy ohne Rückweg (vorherige Revision/Release muss wiederherstellbar sein).
    - Bestehende Destructive-Guards (z. B. kein rsync/robocopy --delete oder /MIR gegen Systemwurzeln oder potenziell leere Ziele) bleiben unverändert in Kraft.
 2. **Minimalismus.** Die einfachste Lösung, die den aktuellen Bedarf erfüllt. Nichts Spekulatives für mögliche Zukunftsfälle.
